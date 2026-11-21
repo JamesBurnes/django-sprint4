@@ -1,0 +1,43 @@
+C:\Users\Amir\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0 -- C:\Users\Amir\AppData\Local\Programs\Python\Python312\python.exe
+hypothesis profile 'default'
+django: version: 5.1.1, settings: blogicum.settings (from ini)
+rootdir: C:\dev\django-sprint4
+configfile: pytest.ini
+testpaths: tests/
+plugins: anyio-4.15.1, Faker-12.0.1, hypothesis-6.148.7, asyncio-1.4.1, cov-7.1.0, dependency-0.6.1, django-4.9.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 26 items
+
+tests/test_content.py::TestContent::test_unpublished PASSED              [  3%]
+tests/test_content.py::TestContent::test_only_own_pubs_in_category PASSED [  7%]
+tests/test_content.py::TestContent::test_only_own_pubs_in_profile PASSED [ 11%]
+tests/test_content.py::TestContent::test_unpublished_category PASSED     [ 15%]
+tests/test_content.py::TestContent::test_future_posts PASSED             [ 19%]
+tests/test_content.py::TestContent::test_pagination PASSED               [ 23%]
+tests/test_content.py::TestContent::test_image_visible PASSED            [ 26%]
+tests/test_err_pages.py::test_custom_err_handlers PASSED                 [ 30%]
+tests/test_users.py::test_custom_err_handlers PASSED                     [ 34%]
+tests/test_users.py::test_profile PASSED                                 [ 38%]
+tests/test_comment.py::test_comment_created_at PASSED                    [ 42%]
+tests/test_comment.py::test_comment PASSED                               [ 46%]
+tests/test_comment.py::test_404_on_comment_deleted_post PASSED           [ 50%]
+tests/test_post.py::test_post_created_at PASSED                          [ 53%]
+tests/test_post.py::test_post PASSED                                     [ 57%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`post` field] <- tests\conftest.py PASSED [ 61%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`author` field] <- tests\conftest.py PASSED [ 65%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`text` field] <- tests\conftest.py PASSED [ 69%]
+tests/test_comment.py::TestCommentModelAttrs::test_model_attrs[`created_at` field] <- tests\conftest.py PASSED [ 73%]
+tests/test_comment.py::test_link_order_in_comment_template PASSED        [ 76%]
+tests/test_emails.py::test_gitignore PASSED                              [ 80%]
+tests/test_emails.py::test_email_backend_settings PASSED                 [ 84%]
+tests/test_err_pages.py::test_csrf_failure_view PASSED                   [ 88%]
+tests/test_post.py::TestPostModelAttrs::test_model_attrs[`image` field] <- tests\conftest.py PASSED [ 92%]
+tests/test_post.py::TestPostModelAttrs::test_model_attrs[`pub_date` field] <- tests\conftest.py PASSED [ 96%]
+tests/test_static_pages.py::test_static_pages_as_cbv PASSED              [100%]
+
+============================= 26 passed in 1.88s ==============================
