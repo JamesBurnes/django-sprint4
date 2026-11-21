@@ -33,7 +33,8 @@ def delete_post(request, post_id):
         post.delete()
         return redirect('blog:profile', username=request.user.username)
 
-    return render(request, 'blog/detail.html', {'post': post, 'is_delete': True})
+    return render(request, 'blog/detail.html',
+                  {'post': post, 'is_delete': True})
 
 
 @login_required
@@ -88,6 +89,7 @@ def edit_comment(request, post_id, comment_id):
         'form': form,
     })
 
+
 @login_required
 def delete_comment(request, post_id, comment_id):
     comment = get_object_or_404(Comment, id=comment_id, author=request.user)
@@ -96,7 +98,12 @@ def delete_comment(request, post_id, comment_id):
         comment.delete()
         return redirect('blog:post_detail', post_id=post_id)
 
-    return render(request, 'blog/detail.html', {'post': comment.post, 'is_delete_comment': True, 'comment': comment})
+    return render(request, 'blog/detail.html',
+                  {'post': comment.post,
+                   'is_delete_comment': True,
+                   'comment': comment}
+                  )
+
 
 def profile(request, username):
     user = get_object_or_404(User, username=username)
@@ -109,7 +116,9 @@ def profile(request, username):
     paginator = Paginator(posts, 10)
     page_obj = paginator.get_page(request.GET.get('page'))
 
-    return render(request, 'blog/profile.html', {'profile': user, 'page_obj': page_obj})
+    return render(request, 'blog/profile.html',
+                  {'profile': user, 'page_obj': page_obj})
+
 
 def filtered_select_posts(posts):
     return posts.select_related(

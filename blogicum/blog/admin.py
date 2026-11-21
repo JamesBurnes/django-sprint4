@@ -6,6 +6,7 @@ from .models import Category, Location, Post, User
 
 admin.site.unregister(User)
 
+
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
     list_display = ('id', 'username', 'email', 'first_name',
@@ -21,6 +22,7 @@ class UserAdmin(BaseUserAdmin):
     @admin.display(description='Постов у пользователя')
     def posts_count(self, obj):
         return obj.posts.count()
+
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
@@ -50,5 +52,6 @@ class LocationAdmin(admin.ModelAdmin):
     list_editable = ('is_published', )
     list_filter = ('created_at', )
     empty_value_display = '-пусто-'
+
 
 admin.site.unregister(Group)

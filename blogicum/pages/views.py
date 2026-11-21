@@ -4,11 +4,14 @@ from .forms import CustomUserCreationForm
 from django.contrib.auth.decorators import login_required
 from .forms import CustomUserChangeForm
 
+
 class AboutView(TemplateView):
     template_name = 'pages/about.html'
 
+
 class RulesView(TemplateView):
     template_name = 'pages/rules.html'
+
 
 @login_required
 def edit_profile(request):
@@ -22,14 +25,18 @@ def edit_profile(request):
         form = CustomUserChangeForm(instance=user)
     return render(request, 'blog/user.html', {'form': form})
 
+
 def csrf_failure(request, reason=''):
     return render(request, 'pages/403csrf.html', status=403)
+
 
 def page_not_found(request, exception):
     return render(request, 'pages/404.html', status=404)
 
+
 def server_error(request):
     return render(request, 'pages/500.html', status=500)
+
 
 def register(request):
     if request.method == 'POST':
@@ -39,4 +46,5 @@ def register(request):
             return redirect('login')
     else:
         form = CustomUserCreationForm()
-    return render(request, 'registration/registration_form.html', {'form': form})
+    return render(request, 'registration/registration_form.html',
+                  {'form': form})
