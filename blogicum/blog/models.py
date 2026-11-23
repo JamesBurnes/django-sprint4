@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import models
+from django.urls import reverse
 
 from core.constants import FIELDS_MAX_LENGTH, STR_LENGTH
 from core.models import PublishedAndCreatedAt
@@ -75,6 +76,9 @@ class Post(PublishedAndCreatedAt):
     def __str__(self) -> str:
         return self.title[:STR_LENGTH]
 
+    def get_absolute_url(self):
+        return reverse('blog:post_detail', kwargs={'post_id': self.pk})
+
 
 class Comment(models.Model):
     post = models.ForeignKey(
@@ -86,6 +90,7 @@ class Comment(models.Model):
     author = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
+        related_name='comments',
         verbose_name='Автор комментария'
     )
     text = models.TextField('Текст комментария')
@@ -99,5 +104,7 @@ class Comment(models.Model):
         verbose_name_plural = 'Комментарии'
         ordering = ('created_at',)
 
-    def __str__(self) -> str:
-        return self.text[:STR_LENGTH]
+    def __str__(self):
+        return (f'{self.author.username} к посту '
+                f'"{self.post.title[:20]}": '
+                f'{self.text[:STR_LENGTH]}')

@@ -7,10 +7,10 @@ from pages import views as pages_views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('pages/', include('pages.urls', namespace='pages')),
-    path('', include('blog.urls', namespace='blog')),
     path('auth/', include('django.contrib.auth.urls')),
     path('auth/registration/', pages_views.register, name='registration'),
     path('pages/edit_profile/', pages_views.edit_profile, name='edit_profile'),
+    path('', include('blog.urls', namespace='blog')),
 ]
 
 handler403 = 'pages.views.csrf_failure'
